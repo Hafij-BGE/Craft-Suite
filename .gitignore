@@ -5,3 +5,4 @@ upstream/*/target/
 suite/target/
 __pycache__/
 /packaging/flatpak/stage/
+/.flatpak-work.*/

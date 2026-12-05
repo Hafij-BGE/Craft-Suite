@@ -13,7 +13,8 @@ DEB="$(realpath "$1")"
 OUT="$(realpath -m "${2:-$ROOT/dist}")"
 ID=io.github.HafijBGE.CraftSuite
 DIR="$ROOT/packaging/flatpak"
-WORK="$(mktemp -d)"
+# flatpak-builder wants its state dir and build dir on one filesystem.
+WORK="$(mktemp -d "$ROOT/.flatpak-work.XXXXXX")"
 trap 'rm -rf "$WORK" "$DIR/stage"' EXIT
 
 rm -rf "$DIR/stage"
@@ -43,9 +44,9 @@ fi
 cp "$DIR/install.sh" "$DIR/stage/"
 VERSION="$(cat "$DIR/stage/usr/share/craft-suite/VERSION")"
 
-flatpak-builder --force-clean --disable-rofiles-fuse --repo="$WORK/repo" "$WORK/build" "$DIR/$ID.yml"
+flatpak-builder --state-dir="$WORK/state" --force-clean --disable-rofiles-fuse --repo="$WORK/repo" "$WORK/build" "$DIR/$ID.yml"
 # Every library the programs need comes from the runtime or the app.
-missing="$(flatpak-builder --run "$WORK/build" "$DIR/$ID.yml" sh -c 'for f in /app/bin/*; do ldd "$f"; done' | grep 'not found' || true)"
+missing="$(flatpak-builder --state-dir="$WORK/state" --run "$WORK/build" "$DIR/$ID.yml" sh -c 'for f in /app/bin/*; do ldd "$f"; done' | grep 'not found' || true)"
 if [ -n "$missing" ]; then
   echo "missing libraries in the Flatpak:" >&2
   echo "$missing" | sort -u >&2
