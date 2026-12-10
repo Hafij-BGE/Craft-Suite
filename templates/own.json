@@ -6,7 +6,7 @@
    "category": "Letters",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "word/report.docx",
@@ -14,7 +14,7 @@
    "category": "Reports",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "word/resume.docx",
@@ -22,7 +22,7 @@
    "category": "Personal",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "word/cover-letter.docx",
@@ -30,7 +30,7 @@
    "category": "Personal",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "word/meeting-minutes.docx",
@@ -38,7 +38,7 @@
    "category": "Business",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "word/project-proposal.docx",
@@ -46,7 +46,7 @@
    "category": "Business",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "word/research-paper.docx",
@@ -54,7 +54,7 @@
    "category": "Education",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "word/event-flyer.docx",
@@ -62,7 +62,7 @@
    "category": "Events",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "sheet/monthly-budget.xlsx",
@@ -70,7 +70,7 @@
    "category": "Personal finance",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "sheet/invoice.xlsx",
@@ -78,7 +78,7 @@
    "category": "Business",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "sheet/weekly-timesheet.xlsx",
@@ -86,7 +86,7 @@
    "category": "Business",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "sheet/project-tracker.xlsx",
@@ -94,7 +94,7 @@
    "category": "Business",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "sheet/grade-book.xlsx",
@@ -102,7 +102,7 @@
    "category": "Education",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "sheet/expense-report.xlsx",
@@ -110,7 +110,7 @@
    "category": "Business",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "sheet/experiment-log.xlsx",
@@ -118,7 +118,7 @@
    "category": "Education",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "slide/pitch-deck.pptx",
@@ -126,7 +126,7 @@
    "category": "Business",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "slide/clean-minimal.pptx",
@@ -134,7 +134,7 @@
    "category": "Business",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "slide/forest-story.pptx",
@@ -142,7 +142,7 @@
    "category": "Creative",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "slide/coral-workshop.pptx",
@@ -150,7 +150,7 @@
    "category": "Education",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "slide/ocean-report.pptx",
@@ -158,7 +158,7 @@
    "category": "Business",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   },
   {
    "file": "slide/research-talk.pptx",
@@ -166,7 +166,7 @@
    "category": "Education",
    "license": "CC0-1.0",
    "author": "Craft Suite",
-   "source": "https://github.com/Hafij-BGE/software"
+   "source": "https://github.com/Hafij-BGE/Craft-Suite"
   }
  ]
 }

@@ -23,7 +23,7 @@ entries = []
 
 def add(file, title, category):
     entries.append({"file": file, "title": title, "category": category, "license": "CC0-1.0",
-                    "author": "Craft Suite", "source": "https://github.com/Hafij-BGE/software"})
+                    "author": "Craft Suite", "source": "https://github.com/Hafij-BGE/Craft-Suite"})
 
 
 def path(sub, name):

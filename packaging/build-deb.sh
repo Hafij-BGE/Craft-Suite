@@ -225,7 +225,7 @@ Conflicts: wordcraft, deckcraft, gridcraft
 Replaces: wordcraft, deckcraft, gridcraft
 Section: editors
 Priority: optional
-Homepage: https://github.com/Hafij-BGE/software
+Homepage: https://github.com/Hafij-BGE/Craft-Suite
 Description: Word, Slide, Spreadsheet and Markd in one tabbed window
  Craft Suite puts four open-source apps in one window, one document per tab:
  Word (documents: .docx, .odt, .rtf), Slide (presentations:

@@ -6,13 +6,13 @@
 
 **An open-source office suite in one tabbed window: Word, Slide, Spreadsheet and Markd.**
 
-[![Latest release](https://img.shields.io/github/v/release/Hafij-BGE/software?display_name=tag&label=release&color=2b6cb0)](https://github.com/Hafij-BGE/software/releases/latest)
-[![Build](https://img.shields.io/github/actions/workflow/status/Hafij-BGE/software/build-deb.yml?branch=main&label=build)](https://github.com/Hafij-BGE/software/actions/workflows/build-deb.yml)
+[![Latest release](https://img.shields.io/github/v/release/Hafij-BGE/Craft-Suite?display_name=tag&label=release&color=2b6cb0)](https://github.com/Hafij-BGE/Craft-Suite/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/Hafij-BGE/Craft-Suite/build-deb.yml?branch=main&label=build)](https://github.com/Hafij-BGE/Craft-Suite/actions/workflows/build-deb.yml)
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-555)](#install)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-2f855a)](#licences)
 [![Rust](https://img.shields.io/badge/made%20with-Rust-b7410e?logo=rust&logoColor=white)](suite/)
 
-[**Download**](https://github.com/Hafij-BGE/software/releases/latest) ·
+[**Download**](https://github.com/Hafij-BGE/Craft-Suite/releases/latest) ·
 [Install](#install) ·
 [Features](#features) ·
 [Ask AI](#ask-ai) ·
@@ -46,13 +46,13 @@ open-source Rust apps for word processing, presentations and spreadsheets (.docx
 
 ```sh
 cd ~/Downloads
-f="$(curl -fsSL https://github.com/Hafij-BGE/software/releases/latest/download/latest.txt | awk '$1 == "amd64" { print $3 }')"
-curl -fLO "https://github.com/Hafij-BGE/software/releases/latest/download/$f"
+f="$(curl -fsSL https://github.com/Hafij-BGE/Craft-Suite/releases/latest/download/latest.txt | awk '$1 == "amd64" { print $3 }')"
+curl -fLO "https://github.com/Hafij-BGE/Craft-Suite/releases/latest/download/$f"
 sudo apt install "./$f"
 ```
 
 **Windows** (10 or 11, 64-bit): run `craft-suite_<version>_windows-x64-setup.exe` from the
-[latest release](https://github.com/Hafij-BGE/software/releases/latest).
+[latest release](https://github.com/Hafij-BGE/Craft-Suite/releases/latest).
 
 ## Screenshots
 
@@ -95,7 +95,7 @@ back to the app); **Ctrl+Alt+PageUp/PageDown** switches tabs; **Ctrl+Alt+Home** 
 <br>
 
 Run the [quick start](#quick-start) lines, or download `craft-suite_<version>_amd64.deb` from the
-[latest release](https://github.com/Hafij-BGE/software/releases/latest) and, in its folder, run
+[latest release](https://github.com/Hafij-BGE/Craft-Suite/releases/latest) and, in its folder, run
 `sudo apt install ./craft-suite_*_amd64.deb`. Keep the `./`: it tells apt to install that file, and
 apt also installs the system libraries the suite needs.
 
@@ -120,7 +120,7 @@ installed (it ships the same CLI tools, file types and icons).
 
 <br>
 
-From the [latest release](https://github.com/Hafij-BGE/software/releases/latest):
+From the [latest release](https://github.com/Hafij-BGE/Craft-Suite/releases/latest):
 
 - `craft-suite_<version>_windows-x64-setup.exe`: installs to Program Files (or just for you), adds
   Craft Suite, Word, Slide, Spreadsheet and Markd to the Start menu, offers a desktop shortcut, and
@@ -298,7 +298,7 @@ sudo apt install build-essential pkg-config git curl python3 libasound2-dev libx
   libfontconfig1-dev libfreetype-dev libwebkit2gtk-4.1-dev libgtk-3-dev nodejs
 curl https://sh.rustup.rs -sSf | sh            # Rust 1.90 or newer
 corepack enable                                # pnpm, for Markd (Node.js 20.19 or newer)
-git clone https://github.com/Hafij-BGE/software.git && cd software
+git clone https://github.com/Hafij-BGE/Craft-Suite.git && cd Craft-Suite
 packaging/build-deb.sh --with-fonts            # -> dist/craft-suite_0.1.0-r<time>_amd64.deb
 ```
 

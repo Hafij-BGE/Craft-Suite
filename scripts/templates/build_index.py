@@ -76,7 +76,7 @@ def main():
             continue
         png = src.rsplit(".", 1)[0] + ".png"
         if FORCE or not os.path.isfile(png):
-            if not render(src, png) and e.get("source", "").find("Hafij-BGE/software") < 0:
+            if not render(src, png) and e.get("source", "").find("Hafij-BGE/Craft-Suite") < 0:
                 continue  # an open-licence template the app can't open: left out
         if os.path.isfile(png):
             e["thumbnail"] = os.path.relpath(png, OUT)
@@ -89,7 +89,7 @@ def main():
 
 
 def write_attribution(entries):
-    own = [e for e in entries if "Hafij-BGE/software" in e.get("source", "")]
+    own = [e for e in entries if "Hafij-BGE/Craft-Suite" in e.get("source", "")]
     other = [e for e in entries if e not in own]
     lines = [
         "# Templates: credits and licences",

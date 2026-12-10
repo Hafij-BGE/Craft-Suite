@@ -12,7 +12,7 @@
 # is a folder (normally a GitHub "releases/latest/download" link) holding latest.txt, whose lines
 # are "<arch> <version> <file> <sha256>", and the .deb files it names.
 #
-# A public repository (as Hafij-BGE/software is) needs nothing more. Only a private GitHub
+# A public repository (as Hafij-BGE/Craft-Suite is) needs nothing more. Only a private GitHub
 # repository needs a token that may read its contents, in ~/.config/craft-suite/update.conf as
 # TOKEN="github_pat_..." (or CRAFT_SUITE_UPDATE_TOKEN); the newest release is then read through
 # the GitHub API with it, from the repository the URL names. Keep that file private (chmod 600).
