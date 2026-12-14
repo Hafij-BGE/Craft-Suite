@@ -5,7 +5,7 @@ use wordcraft_doc::para::{Float, InlineObject, ShapeKind, Wrap};
 use wordcraft_doc::props::{Align, Border, Borders, CharProps, Rgb, TabAlign, TabStop, TextColor};
 use wordcraft_doc::{Block, Paragraph, PartKind, Path, Pos, StoryRef, Table, para_block};
 
-use super::{delete_selection, sel_result, split_para, type_text, type_text_with_lang};
+use super::{delete_selection, sel_result, type_page_break, type_text, type_text_with_lang};
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, p};
 
 mod building_blocks;
@@ -20,13 +20,18 @@ pub use building_blocks::BUILT_IN_BLOCKS;
 use building_blocks::building_block;
 pub use cover_pages::COVER_DESIGNS;
 pub(crate) use header_footer::saved_copy;
+<<<<<<< HEAD
 use header_footer::{create_hf, edit_hf, header_footer, new_empty_headers, strip_headers};
 pub use hf_designs::{HF_DESIGNS, PAGE_NUMBER_STYLES};
+=======
+use header_footer::{create_hf, edit_hf, header_footer, new_empty_headers, remove_first_hf, strip_headers};
+>>>>>>> 5347dc85d23bcd4630dfa6aa790a237f15ebdb0a
 pub use items::{
     DropCapState, default_date_picture, default_time_picture, drop_cap_state, format_date, format_date_at, format_date_at_in, format_date_in,
     format_date_parts, format_date_parts_in,
 };
 use items::{cover_page, date_time, drop_cap, drop_cap_off, field, page_number, symbol};
+pub(crate) use links::bookmark_end_in_paragraph;
 use links::{bookmark, delete_bookmark, link, link_targets};
 pub use links::{bookmark_name_ok, bookmark_range, bookmark_span, selection_is_one_line};
 pub use objects::{MAX_TABLE_ROWS, base64_decode, base64_encode};
@@ -37,15 +42,12 @@ pub(crate) use objects::{image_ext, picture};
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("insert.pageBreak", "Page Break", "Insert › Pages", |s, _| {
-            type_text(s, "\u{000C}")?;
+            type_page_break(s)?;
             sel_result(s)
         }),
         CommandSpec::new("insert.blankPage", "Blank Page", "Insert › Pages", |s, _| {
-            type_text(s, "\u{000C}")?;
-            let at = s.sel.focus.clone();
-            let at = split_para(s, &at)?;
-            s.doc.insert_text(&at, "\u{000C}", &CharProps::default())?;
-            s.sel = Selection::caret(at);
+            type_page_break(s)?;
+            type_page_break(s)?;
             sel_result(s)
         }),
         CommandSpec::new("insert.coverPage", "Cover Page", "Insert › Pages", cover_page).params(
@@ -97,6 +99,7 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("insert.closeHeader", "Close Header and Footer", "Header & Footer", |s, _| {
             // Back where the caret was in the body, as Word does, not on page 1.
             let back = s.hf_return.take().filter(|_| s.in_header_footer());
+            s.hf_section = None;
             if !new_empty_headers(s).is_empty() {
                 // Its own undo step; a protected document keeps it, and the caret still leaves.
                 let _ = s.run("insert.removeEmptyHeaders", &json!({}));
@@ -113,6 +116,9 @@ pub fn specs() -> Vec<CommandSpec> {
             sel_result(s)
         }),
         CommandSpec::new("insert.removeHeader", "Remove Header", "Insert › Header & Footer › Header", |s, _| {
+            if remove_first_hf(s, true)? {
+                return sel_result(s);
+            }
             s.doc.last_section.headers = Default::default();
             for path in s.doc.para_paths(StoryRef::Body) {
                 if s.doc.para(StoryRef::Body, &path).is_some_and(|p| p.section.is_some())
@@ -125,7 +131,9 @@ pub fn specs() -> Vec<CommandSpec> {
             sel_result(s)
         }),
         CommandSpec::new("insert.removeFooter", "Remove Footer", "Insert › Header & Footer › Footer", |s, _| {
-            s.doc.last_section.footers = Default::default();
+            if !remove_first_hf(s, false)? {
+                s.doc.last_section.footers = Default::default();
+            }
             sel_result(s)
         }),
         CommandSpec::new("insert.dateTime", "Date & Time", "Insert › Text", date_time).params(r#"{"format"?: "M/d/yyyy", "update"?: bool, "language"?: "en-US|pt-BR"}"#),

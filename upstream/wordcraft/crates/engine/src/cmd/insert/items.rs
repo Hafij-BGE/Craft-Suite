@@ -1,6 +1,11 @@
+<<<<<<< HEAD
 use super::cover_pages::{CoverText, cover_blocks};
 use super::header_footer::hf_part;
 use super::hf_designs::{PAGE_NUMBER_STYLES, push_page_number};
+=======
+use super::PartKind;
+use super::header_footer::shown_or_create_hf_part;
+>>>>>>> 5347dc85d23bcd4630dfa6aa790a237f15ebdb0a
 use super::{
     Align, Block, CharProps, CmdError, CmdResult, Float, InlineObject, Paragraph, PartKind, Selection, Session, ShapeKind, StoryRef, TabAlign,
     TabStop, Value, Wrap, delete_selection, json, p, para_block, sel_result, type_text, type_text_with_lang,
@@ -95,6 +100,7 @@ pub(super) fn page_number(s: &mut Session, v: &Value) -> CmdResult {
         s.sel = Selection::caret(end);
         return sel_result(s);
     }
+<<<<<<< HEAD
     let margin = matches!(position, "leftMargin" | "rightMargin");
     let header = position == "top" || margin;
     let id = hf_part(s, header);
@@ -136,6 +142,10 @@ pub(super) fn page_number(s: &mut Session, v: &Value) -> CmdResult {
         s.doc.set_story(StoryRef::Part(id), blocks)?;
         return Ok(json!({"story": id, "box": story}));
     }
+=======
+    let header = position == "top";
+    let id = shown_or_create_hf_part(s, header);
+>>>>>>> 5347dc85d23bcd4630dfa6aa790a237f15ebdb0a
     let story = StoryRef::Part(id);
     let mut para = styled_page_number_paragraph(style_name, align, style)?;
     // Replace only a top-level paragraph matching our generated structure. User text,
@@ -420,6 +430,13 @@ pub fn format_date_parts_in(fmt: &str, lang: Option<&str>, y: i64, m: usize, d: 
             i += 5;
             continue;
         }
+        // `A/P` or `a/p` (any case) is the same day-period token as `am/pm`: Word displays the
+        // Windows default, usually AM or PM, not a single letter.
+        if chars.get(i..i + 3).is_some_and(|w| w.iter().collect::<String>().eq_ignore_ascii_case("a/p")) {
+            out.push_str(if hh < 12 { "AM" } else { "PM" });
+            i += 3;
+            continue;
+        }
         let mut n = 1;
         while chars.get(i + n) == Some(&c) {
             n += 1;
@@ -443,7 +460,7 @@ pub fn format_date_parts_in(fmt: &str, lang: Option<&str>, y: i64, m: usize, d: 
             ('m', _) => out.push_str(&mm.to_string()),
             ('s', 2..) => out.push_str(&format!("{ss:02}")),
             ('s', _) => out.push_str(&ss.to_string()),
-            // Bare `a`/`A` is literal; AM/PM is the `am/pm` token (#3488).
+            // Bare `a`/`A` is literal; AM/PM is the `am/pm` or `A/P` token (#3488, #8384).
             _ => {
                 for _ in 0..n {
                     out.push(c);
@@ -514,6 +531,7 @@ pub(super) fn field(s: &mut Session, v: &Value) -> CmdResult {
 }
 
 pub(super) fn cover_page(s: &mut Session, v: &Value) -> CmdResult {
+<<<<<<< HEAD
     let fallback = |given: Option<&str>, own: &str, default: &str| {
         given.map(str::to_string).or_else(|| (!own.trim().is_empty()).then(|| own.trim().to_string())).unwrap_or_else(|| default.to_string())
     };
@@ -525,6 +543,33 @@ pub(super) fn cover_page(s: &mut Session, v: &Value) -> CmdResult {
     let design = p::str(v, "design").unwrap_or("studio");
     let blocks = cover_blocks(design, &cover)?.ok_or_else(|| CmdError::Params(format!("unknown cover page design {design:?}")))?;
     let frag = wordcraft_doc::edit::Fragment { blocks, ..Default::default() };
+=======
+    let title = p::str(v, "title").unwrap_or("Document Title").to_string();
+    let subtitle = p::str(v, "subtitle").unwrap_or("Document subtitle").to_string();
+    let author = p::str(v, "author").unwrap_or(&s.author).to_string();
+    let accent = Rgb(0x15, 0x60, 0x82);
+    let mut blocks = Vec::new();
+    for _ in 0..8 {
+        blocks.push(Block::Para(Paragraph::new()));
+    }
+    let mut t =
+        Paragraph::with_text(&title, CharProps { size: Some(44.0), color: Some(TextColor::Rgb(accent)), ..Default::default() }).styled("Title");
+    t.props.borders = Some(wordcraft_doc::props::Borders {
+        bottom: Some(wordcraft_doc::props::Border { style: wordcraft_doc::props::BorderStyle::Single, width: 2.0, color: Some(accent), space: 6.0 }),
+        ..Default::default()
+    });
+    blocks.push(Block::Para(t));
+    blocks.push(Block::Para(Paragraph::with_text(&subtitle, CharProps::default()).styled("Subtitle")));
+    for _ in 0..14 {
+        blocks.push(Block::Para(Paragraph::new()));
+    }
+    blocks
+        .push(Block::Para(Paragraph::with_text(&author, CharProps { bold: Some(true), color: Some(TextColor::Rgb(accent)), ..Default::default() })));
+    let mut date = Paragraph::with_text(&format_date("MMMM d, yyyy"), CharProps::default());
+    date.insert_text(date.len(), "\u{000C}", &CharProps::default())?;
+    blocks.push(Block::Para(date));
+    let frag = wordcraft_doc::edit::Fragment::new(blocks, Default::default(), Default::default());
+>>>>>>> 5347dc85d23bcd4630dfa6aa790a237f15ebdb0a
     let start = s.doc.start_of(StoryRef::Body);
     let at = s.doc.split_paragraph(&start)?;
     let _ = at;

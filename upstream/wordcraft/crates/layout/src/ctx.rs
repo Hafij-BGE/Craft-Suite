@@ -27,6 +27,8 @@ pub(crate) struct Ctx<'a> {
     pub(crate) cache: &'a mut LayoutCache,
     pub(crate) opts: &'a LayoutOptions,
     pub(crate) counters: Counters,
+    /// List `num` ids touched while laying out a turned cell, to keep only their counter state.
+    pub(crate) num_log: Option<Vec<u32>>,
     pub(crate) fields: FieldCtx,
     pub(crate) notes_hash: u64,
     pub(crate) numbers: HashMap<u32, Arc<ParaLayout>>,
@@ -136,8 +138,8 @@ struct WrapAreas<'a> {
 pub(crate) struct Pin {
     pub(crate) story: StoryRef,
     pub(crate) sect: SectionProps,
-    /// Rendered header Margin boundary; absent in footers and height probes.
-    pub(crate) margin_top: Option<f32>,
+    /// Rendered body top and bottom for header Margin anchors; absent in footers and height probes.
+    pub(crate) margin_area: Option<(f32, f32)>,
     pub(crate) number: u32,
     pub(crate) mirror: bool,
     pub(crate) behind: Vec<Placed>,
@@ -162,7 +164,7 @@ pub(crate) fn with_pin<T>(
     id: u32,
     sect: &SectionProps,
     number: u32,
-    margin_top: Option<f32>,
+    margin_area: Option<(f32, f32)>,
     f: impl FnOnce(&mut Ctx) -> T,
 ) -> (T, Vec<Placed>, Vec<Placed>) {
     let tables = ctx.doc.parts.get(&id).is_some_and(|p| p.blocks.iter().any(|b| matches!(**b, Block::Table(_))));
@@ -172,7 +174,7 @@ pub(crate) fn with_pin<T>(
     let pin = Pin {
         story: StoryRef::Part(id),
         sect: sect.clone(),
-        margin_top,
+        margin_area,
         number,
         mirror: ctx.mirror,
         behind: Vec::new(),
@@ -221,11 +223,11 @@ pub(crate) fn picture_outline(
 }
 
 impl Ctx<'_> {
-    /// The outline Tight and Through wrapping follow around `o` (see [`contour::wrap_outline`]);
-    /// pictures' are worked out once per picture and crop.
-    pub(crate) fn wrap_outline(&mut self, o: &InlineObject) -> Option<Arc<Vec<(f32, f32)>>> {
+    /// The outline Tight and Through wrapping follow around `o` drawn in a frame of `size` (see
+    /// [`contour::wrap_outline`]); pictures' are worked out once per picture and crop.
+    pub(crate) fn wrap_outline(&mut self, o: &InlineObject, size: (f32, f32)) -> Option<Arc<Vec<(f32, f32)>>> {
         let (doc, cache, alphas) = (self.doc, &mut *self.cache, &mut self.alphas);
-        contour::wrap_outline(o, |media, crop| {
+        contour::wrap_outline(o, size, |media, crop| {
             let bytes = doc.media.get(media)?;
             let key = (media.to_string(), Arc::as_ptr(bytes) as usize, bytes.len(), crop.map(f32::to_bits));
             picture_outline(&mut cache.outlines, alphas, key, bytes, crop)
@@ -304,6 +306,11 @@ impl Ctx<'_> {
     }
     pub(crate) fn next_label(&mut self, p: &Paragraph) -> Option<(String, Level)> {
         let n = p.props.numbering.or_else(|| self.doc.styles.resolve_para(&p.props).numbering).filter(|n| n.num != 0)?;
+        if let Some(log) = &mut self.num_log
+            && !log.contains(&n.num)
+        {
+            log.push(n.num);
+        }
         self.counters.next_label_indexed(&self.numbering, n.num, n.level)
     }
 
@@ -506,6 +513,7 @@ impl Ctx<'_> {
             fit: self.boxes.inside(),
             fitted: if fitted.is_empty() { 0 } else { hash_of(&format!("{fitted:?}")) },
             hide_deleted: self.hide_deleted,
+            section_end: p.section.is_some(),
             sref: if self.fields.styleref.is_some() && styleref::has_styleref(p) { self.fields.styleref_key(p) } else { 0 },
             typing: self.opts.typing_word.filter(|t| t.rev == p.rev).map(|t| (t.start, t.end)),
             joined: self.joined.filter(|j| j.rev == p.rev).map(Joining::key),
@@ -610,6 +618,7 @@ mod tests {
             cache: &mut cache,
             opts: &opts,
             counters: Default::default(),
+            num_log: None,
             fields: FieldCtx::default(),
             notes_hash: 0,
             numbers: Default::default(),
