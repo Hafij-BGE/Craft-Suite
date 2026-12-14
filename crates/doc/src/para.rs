@@ -18,7 +18,7 @@ mod inline_kinds;
 mod inline_object;
 mod run;
 
-pub use float::{AltText, Anchor, Float, FloatAlign, MAX_ALT_TEXT, Wrap, WrapText, cap_alt};
+pub use float::{AltText, Anchor, Float, FloatAlign, MAX_ALT_TEXT, MAX_SHARE_LEN, RelSize, SizeFrom, Wrap, WrapText, cap_alt};
 pub use inline_kinds::{NoteKind, PTabAlign, PTabBase, RubyAlign, ShapeKind, ruby_offset, ruby_raise};
 pub use inline_object::{CanvasStyle, GroupChild, InlineObject, MAX_GROUP_CHILDREN};
 pub use run::{COLUMN_BREAK, LINE_BREAK, NB_HYPHEN, NBSP, OBJ, PAGE_BREAK, Run, SOFT_HYPHEN, next_rev};
@@ -553,6 +553,44 @@ impl Paragraph {
         self.objects.extend(objects);
         if section.is_some() {
             self.section = section;
+        }
+        self.normalize();
+        self.touch();
+    }
+
+    /// Append `text` with pre-segmented `(byte_len, CharProps)` runs, normalizing once.
+    ///
+    /// Drops any `U+FFFC` object markers just like [`Self::insert_text`].
+    pub fn append_text_runs<I>(&mut self, text: &str, runs: I)
+    where
+        I: IntoIterator<Item = (usize, CharProps)>,
+    {
+        if text.is_empty() {
+            return;
+        }
+        if !text.contains(OBJ) {
+            self.text.push_str(text);
+            for (len, props) in runs {
+                if len > 0 {
+                    self.runs.push(Run { len, props });
+                }
+            }
+            self.normalize();
+            self.touch();
+            return;
+        }
+        let mut off = 0usize;
+        for (len, props) in runs {
+            let end = off.saturating_add(len).min(text.len());
+            if let Some(slice) = text.get(off..end) {
+                let clean: std::borrow::Cow<str> =
+                    if slice.contains(OBJ) { slice.chars().filter(|c| *c != OBJ).collect::<String>().into() } else { slice.into() };
+                if !clean.is_empty() {
+                    self.text.push_str(&clean);
+                    self.runs.push(Run { len: clean.len(), props });
+                }
+            }
+            off = end;
         }
         self.normalize();
         self.touch();
